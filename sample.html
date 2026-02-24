@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>spending system</title>
+    <script>
+      function speeding() {
+        let speed = 0; //outer var
+        return {
+          accelerate: function () {
+            speed = speed + 10;
+            return speed;
+          },
+          breaks: function () {
+            speed = speed - 5;
+            return speed;
+          },
+        };
+      }
+      let data = speeding();
+      let statement = "";
+
+      function breaks() {
+        let value = data.breaks();
+        statement = `i am driving at a speed${value}`;
+        document.getElementById("action").innerHTML = statement;
+      }
+      function accelerate() {
+        let value = data.accelerate();
+        statement = `i am driving at a speed${value}`;
+        document.getElementById("action").innerHTML = statement;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>my first action page in html</h1>
+    <h3 id="action"></h3>
+    <button onclick="breaks()">breaks</button>
+    <button onclick="accelerate()">accelerate</button>
+  </body>
+</html>
